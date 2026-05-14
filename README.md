@@ -3,7 +3,7 @@ Backend system built for the Nistula technical assessment.
 
 This project simulates a real-world hospitality messaging workflow where guest messages from multiple channels are received, normalized into a unified format, processed using AI, and routed based on confidence and operational risk.
 
-# The system is designed with production-oriented thinking in mind:
+### The system is designed with production-oriented thinking in mind:
 
 - structured request validation
 - unified message handling
@@ -12,7 +12,7 @@ This project simulates a real-world hospitality messaging workflow where guest m
 - escalation workflows
 - database schema for long-term scalability
 
-# Features
+## Features
 - FastAPI backend with async API handling
 - Unified guest message normalization
 - Multi-channel support
@@ -30,8 +30,9 @@ This project simulates a real-world hospitality messaging workflow where guest m
 - PostgreSQL production-ready schema
 - Swagger API documentation
 
-# Project Structure
+## Project Structure
 
+```text
 app/
 │
 ├── models/
@@ -64,8 +65,9 @@ thinking.md
 requirements.txt
 .env.example
 README.md
+```
 
-# System Flow
+## System Flow
 1. Guest message is received through /webhook/message
 2. Payload is validated using Pydantic
 3. Message is normalized into a unified schema
@@ -73,22 +75,23 @@ README.md
 5. Claude generates a draft reply using property context
 6. Confidence score is calculated
 7. System decides:
-    auto_send
-    agent_review
-    escalate
+   - auto_send
+   - agent_review
+   - escalate
 8. Structured response is returned
 
-# Supported Query Types
-    Query Type	                                       Example
-pre_sales_availability	                       Villa availability questions
-pre_sales_pricing	                           Pricing or rate questions
-post_sales_checkin	                           WiFi, check-in, check-out
-special_request	Early                          check-in, airport transfer
-complaint	                                   AC issue, refund request
-general_enquiry	                               Pets, parking, facilities
+## Supported Query Types
 
+| Query Type | Example |
+|---|---|
+| pre_sales_availability | Villa availability questions |
+| pre_sales_pricing | Pricing or rate questions |
+| post_sales_checkin | WiFi, check-in, check-out |
+| special_request | Early check-in, airport transfer |
+| complaint | AC issue, refund request |
+| general_enquiry | Pets, parking, facilities |
 
-# Confidence Scoring Logic
+## Confidence Scoring Logic
 
 The system uses deterministic confidence scoring instead of AI-generated confidence values to keep routing decisions predictable and operationally safe.
 
@@ -108,7 +111,7 @@ Routing logic:
 
 This approach balances fast automation for low-risk queries while ensuring sensitive situations remain under human supervision.
 
-# Query Classification Logic
+## Query Classification Logic
 
 The classifier uses keyword-based intent detection with operational priority handling.
 
@@ -123,12 +126,13 @@ This was added to handle overlapping intents such as:
 
 which should be treated as a special request instead of a standard informational query.
 
-# API Endpoint
+## API Endpoint
 
 - POST /webhook/message
 
 Example Request:
 
+```json
 {
   "source": "whatsapp",
   "guest_name": "Ananya Kapoor",
@@ -137,9 +141,11 @@ Example Request:
   "booking_ref": "NIS-2024-3012",
   "property_id": "villa-b1"
 }
+```
 
 Example Response:
 
+```json
 {
   "message_id": "55f9790b-1f74-4512-8f4f-fd242cbd77bc",
   "query_type": "complaint",
@@ -147,8 +153,9 @@ Example Response:
   "confidence_score": 0.4,
   "action": "escalate"
 }
+```
 
-# Error Handling
+## Error Handling
 
 The project includes:
 
@@ -161,7 +168,7 @@ The project includes:
 Validation failures return proper HTTP 422 responses.
 Unexpected server issues return structured HTTP 500 responses.
 
-# Database Design
+## Database Design
 
 The PostgreSQL schema was designed to support:
 
@@ -173,7 +180,8 @@ The PostgreSQL schema was designed to support:
 - future multi-property scaling
 
 
-# The API was manually tested using Swagger UI with multiple scenarios:
+## Manual Testing
+The API was manually tested using Swagger UI with multiple scenarios:
 
 - Availability enquiry
 - Pricing enquiry
@@ -183,7 +191,7 @@ The PostgreSQL schema was designed to support:
 - Validation failures
 - Unsupported source handling
 
-# Setup Instructions
+## Setup Instructions
 
 1. Clone Repository
 git clone https://github.com/aribafatima630/nistula-technical-assessment.git
@@ -203,23 +211,24 @@ pip install -r requirements.txt
 
 4. Configure Environment Variables
 Create .env
-
+```env
 ANTHROPIC_API_KEY=your_api_key
 CLAUDE_MODEL=claude-sonnet-4-20250514
 APP_ENV=development
+```
 
 5. Run Server
 uvicorn app.main:app --reload
 
-# Server runs on:
+### Server runs on:
 
 http://127.0.0.1:8000
 
-# Swagger docs:
+### Swagger docs:
 
 http://127.0.0.1:8000/docs
 
-# Future Improvements
+### Future Improvements
 
 With more time, I would add:
 
@@ -230,7 +239,7 @@ With more time, I would add:
 - Docker deployment
 - Automated unit and integration testing
 
-# Tech Stack
+## Tech Stack
 - Python
 - FastAPI
 - Pydantic
@@ -238,5 +247,5 @@ With more time, I would add:
 - Anthropic Claude API
 - Uvicorn
 
-# Author
+## Author
 Ariba Fatima
